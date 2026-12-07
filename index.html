@@ -16,7 +16,7 @@
       var pref = 'system';
       try {
         var s = localStorage.getItem(KEY);
-        if (s === 'light' || s === 'dark' || s === 'system') pref = s;
+        if (s === 'light' || s === 'dark') pref = s;
       } catch (e) { /* ignore */ }
       var dark = pref === 'dark' || (pref === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
       var root = document.documentElement;
