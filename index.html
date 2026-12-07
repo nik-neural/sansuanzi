@@ -9,9 +9,23 @@
 <html lang="zh-HK">
 <head>
   <meta charset="UTF-8">
+  <!-- Theme before paint (PWA + reload); pairs with applyThemePreference() -->
+  <script>
+    (function () {
+      var KEY = 'sansuanzi_theme';
+      var pref = 'system';
+      try {
+        var s = localStorage.getItem(KEY);
+        if (s === 'light' || s === 'dark' || s === 'system') pref = s;
+      } catch (e) { /* ignore */ }
+      var dark = pref === 'dark' || (pref === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var root = document.documentElement;
+      root.setAttribute('data-theme-pref', pref);
+      root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#e8e4f5" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#14121c" media="(prefers-color-scheme: dark)">
+  <meta id="meta-theme-color" name="theme-color" content="#e8e4f5">
   <meta name="color-scheme" content="light dark">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -895,9 +909,8 @@
     .money-affix-violet { color: #8b5cf6; }
     .money-affix-rose { color: #f43f5e; }
 
-    /* ===== Designed dark theme (system preference) ===== */
-    @media (prefers-color-scheme: dark) {
-      :root {
+    /* ===== Designed dark theme ===== */
+    html[data-theme="dark"] {
         --lg-accent: #a78bfa;
         --lg-accent-strong: #8b5cf6;
         --lg-accent-soft: rgba(167, 139, 250, 0.2);
@@ -976,10 +989,10 @@
         --lg-tw-border-55: rgba(255, 255, 255, 0.14);
         --lg-shadow: 0 10px 40px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.2);
         --lg-shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28), 0 1px 3px rgba(0, 0, 0, 0.18);
-        color-scheme: dark;
-      }
+      color-scheme: dark;
+    }
 
-      body::before {
+    html[data-theme="dark"] body::before {
         background:
           radial-gradient(ellipse 80% 60% at 10% -10%, rgba(109, 40, 217, 0.42), transparent 55%),
           radial-gradient(ellipse 70% 50% at 95% 10%, rgba(190, 24, 93, 0.18), transparent 50%),
@@ -988,106 +1001,105 @@
           linear-gradient(165deg, #1a1628 0%, #14121c 42%, #12101a 100%);
       }
 
-      body::after {
+    html[data-theme="dark"] body::after {
         background:
           radial-gradient(circle at 70% 40%, rgba(167, 139, 250, 0.08), transparent 35%),
           radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.06), transparent 40%);
       }
 
-      .glass-nav {
+    html[data-theme="dark"] .glass-nav {
         box-shadow:
           0 1px 0 rgba(255, 255, 255, 0.06) inset,
           0 8px 32px rgba(0, 0, 0, 0.28);
       }
 
-      .hk-card:hover,
-      .glass-card:hover {
+    html[data-theme="dark"] .hk-card:hover,
+    html[data-theme="dark"] .glass-card:hover {
         border-color: rgba(167, 139, 250, 0.28);
       }
 
-      select.field-liquid {
+    html[data-theme="dark"] select.field-liquid {
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23a1a1aa' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
       }
 
-      .money-affix { color: #71717a; }
-      .money-affix-violet { color: #c4b5fd; }
-      .money-affix-rose { color: #fda4af; }
+    html[data-theme="dark"] .money-affix { color: #71717a; }
+    html[data-theme="dark"] .money-affix-violet { color: #c4b5fd; }
+    html[data-theme="dark"] .money-affix-rose { color: #fda4af; }
 
-      ::-webkit-scrollbar-thumb {
+    html[data-theme="dark"] ::-webkit-scrollbar-thumb {
         background: rgba(161, 161, 170, 0.35);
       }
-      .custom-scroll { scrollbar-color: rgba(161, 161, 170, 0.35) transparent; }
+    html[data-theme="dark"] .custom-scroll { scrollbar-color: rgba(161, 161, 170, 0.35) transparent; }
 
       /* Tailwind slate / surface utilities used in markup */
-      .text-slate-900 { color: #fafafa !important; }
-      .text-slate-800 { color: #f4f4f5 !important; }
-      .text-slate-700 { color: #e4e4e7 !important; }
-      .text-slate-600 { color: #d4d4d8 !important; }
-      .text-slate-500 { color: #a1a1aa !important; }
-      .text-slate-400 { color: #a1a1aa !important; }
-      .text-slate-300 { color: #71717a !important; }
-      .text-slate-500\/80 { color: rgba(161, 161, 170, 0.9) !important; }
-      .text-slate-400\/90 { color: rgba(161, 161, 170, 0.95) !important; }
+    html[data-theme="dark"] .text-slate-900 { color: #fafafa !important; }
+    html[data-theme="dark"] .text-slate-800 { color: #f4f4f5 !important; }
+    html[data-theme="dark"] .text-slate-700 { color: #e4e4e7 !important; }
+    html[data-theme="dark"] .text-slate-600 { color: #d4d4d8 !important; }
+    html[data-theme="dark"] .text-slate-500 { color: #a1a1aa !important; }
+    html[data-theme="dark"] .text-slate-400 { color: #a1a1aa !important; }
+    html[data-theme="dark"] .text-slate-300 { color: #71717a !important; }
+    html[data-theme="dark"] .text-slate-500\/80 { color: rgba(161, 161, 170, 0.9) !important; }
+    html[data-theme="dark"] .text-slate-400\/90 { color: rgba(161, 161, 170, 0.95) !important; }
 
-      .text-violet-900 { color: #ede9fe !important; }
-      .text-violet-800 { color: #ddd6fe !important; }
-      .text-violet-700 { color: #c4b5fd !important; }
-      .text-violet-700\/90 { color: rgba(196, 181, 253, 0.92) !important; }
-      .text-violet-700\/80 { color: rgba(196, 181, 253, 0.88) !important; }
-      .text-violet-600 { color: #a78bfa !important; }
-      .text-violet-600\/80 { color: rgba(167, 139, 250, 0.9) !important; }
-      .text-violet-600\/70 { color: rgba(167, 139, 250, 0.82) !important; }
-      .text-violet-500 { color: #a78bfa !important; }
-      .text-violet-400 { color: #8b5cf6 !important; }
+    html[data-theme="dark"] .text-violet-900 { color: #ede9fe !important; }
+    html[data-theme="dark"] .text-violet-800 { color: #ddd6fe !important; }
+    html[data-theme="dark"] .text-violet-700 { color: #c4b5fd !important; }
+    html[data-theme="dark"] .text-violet-700\/90 { color: rgba(196, 181, 253, 0.92) !important; }
+    html[data-theme="dark"] .text-violet-700\/80 { color: rgba(196, 181, 253, 0.88) !important; }
+    html[data-theme="dark"] .text-violet-600 { color: #a78bfa !important; }
+    html[data-theme="dark"] .text-violet-600\/80 { color: rgba(167, 139, 250, 0.9) !important; }
+    html[data-theme="dark"] .text-violet-600\/70 { color: rgba(167, 139, 250, 0.82) !important; }
+    html[data-theme="dark"] .text-violet-500 { color: #a78bfa !important; }
+    html[data-theme="dark"] .text-violet-400 { color: #8b5cf6 !important; }
 
-      .text-emerald-900 { color: #d1fae5 !important; }
-      .text-emerald-700 { color: #6ee7b7 !important; }
-      .text-emerald-600 { color: #34d399 !important; }
-      .text-emerald-500 { color: #34d399 !important; }
+    html[data-theme="dark"] .text-emerald-900 { color: #d1fae5 !important; }
+    html[data-theme="dark"] .text-emerald-700 { color: #6ee7b7 !important; }
+    html[data-theme="dark"] .text-emerald-600 { color: #34d399 !important; }
+    html[data-theme="dark"] .text-emerald-500 { color: #34d399 !important; }
 
-      .text-amber-900\/90 { color: rgba(254, 243, 199, 0.95) !important; }
-      .text-amber-800 { color: #fde68a !important; }
-      .text-amber-700 { color: #fcd34d !important; }
-      .text-amber-600 { color: #fbbf24 !important; }
-      .text-amber-500 { color: #fbbf24 !important; }
+    html[data-theme="dark"] .text-amber-900\/90 { color: rgba(254, 243, 199, 0.95) !important; }
+    html[data-theme="dark"] .text-amber-800 { color: #fde68a !important; }
+    html[data-theme="dark"] .text-amber-700 { color: #fcd34d !important; }
+    html[data-theme="dark"] .text-amber-600 { color: #fbbf24 !important; }
+    html[data-theme="dark"] .text-amber-500 { color: #fbbf24 !important; }
 
-      .text-red-600 { color: #fb7185 !important; }
-      .text-red-500 { color: #f43f5e !important; }
-      .text-red-400 { color: #fb7185 !important; }
-      .text-rose-600 { color: #fb7185 !important; }
-      .text-sky-700 { color: #7dd3fc !important; }
+    html[data-theme="dark"] .text-red-600 { color: #fb7185 !important; }
+    html[data-theme="dark"] .text-red-500 { color: #f43f5e !important; }
+    html[data-theme="dark"] .text-red-400 { color: #fb7185 !important; }
+    html[data-theme="dark"] .text-rose-600 { color: #fb7185 !important; }
+    html[data-theme="dark"] .text-sky-700 { color: #7dd3fc !important; }
 
-      .bg-white\/20 { background-color: var(--lg-tw-surface-20) !important; }
-      .bg-white\/25 { background-color: var(--lg-tw-surface-25) !important; }
-      .bg-white\/40 { background-color: var(--lg-tw-surface-40) !important; }
-      .bg-white\/50 { background-color: var(--lg-tw-surface-50) !important; }
-      .bg-white\/60 { background-color: var(--lg-tw-surface-60) !important; }
-      .bg-white\/70 { background-color: var(--lg-tw-surface-70) !important; }
-      .bg-violet-50\/70 { background-color: rgba(139, 92, 246, 0.14) !important; }
-      .bg-violet-200\/60 { background-color: rgba(139, 92, 246, 0.22) !important; }
-      .bg-amber-50\/70 { background-color: rgba(251, 191, 36, 0.12) !important; }
-      .bg-emerald-50\/80 { background-color: rgba(16, 185, 129, 0.12) !important; }
+    html[data-theme="dark"] .bg-white\/20 { background-color: var(--lg-tw-surface-20) !important; }
+    html[data-theme="dark"] .bg-white\/25 { background-color: var(--lg-tw-surface-25) !important; }
+    html[data-theme="dark"] .bg-white\/40 { background-color: var(--lg-tw-surface-40) !important; }
+    html[data-theme="dark"] .bg-white\/50 { background-color: var(--lg-tw-surface-50) !important; }
+    html[data-theme="dark"] .bg-white\/60 { background-color: var(--lg-tw-surface-60) !important; }
+    html[data-theme="dark"] .bg-white\/70 { background-color: var(--lg-tw-surface-70) !important; }
+    html[data-theme="dark"] .bg-violet-50\/70 { background-color: rgba(139, 92, 246, 0.14) !important; }
+    html[data-theme="dark"] .bg-violet-200\/60 { background-color: rgba(139, 92, 246, 0.22) !important; }
+    html[data-theme="dark"] .bg-amber-50\/70 { background-color: rgba(251, 191, 36, 0.12) !important; }
+    html[data-theme="dark"] .bg-emerald-50\/80 { background-color: rgba(16, 185, 129, 0.12) !important; }
 
-      .border-white\/40 { border-color: var(--lg-tw-border-40) !important; }
-      .border-white\/50 { border-color: var(--lg-tw-border-50) !important; }
-      .border-white\/55 { border-color: var(--lg-tw-border-55) !important; }
-      .border-white\/60 { border-color: rgba(255, 255, 255, 0.16) !important; }
-      .border-violet-200\/40 { border-color: rgba(167, 139, 250, 0.28) !important; }
-      .border-violet-200\/60 { border-color: rgba(167, 139, 250, 0.38) !important; }
-      .border-violet-300 { border-color: rgba(167, 139, 250, 0.45) !important; }
-      .border-amber-200\/40 { border-color: rgba(251, 191, 36, 0.28) !important; }
-      .border-emerald-400\/60 { border-color: rgba(52, 211, 153, 0.4) !important; }
-      .border-rose-200\/50 { border-color: rgba(251, 113, 133, 0.32) !important; }
+    html[data-theme="dark"] .border-white\/40 { border-color: var(--lg-tw-border-40) !important; }
+    html[data-theme="dark"] .border-white\/50 { border-color: var(--lg-tw-border-50) !important; }
+    html[data-theme="dark"] .border-white\/55 { border-color: var(--lg-tw-border-55) !important; }
+    html[data-theme="dark"] .border-white\/60 { border-color: rgba(255, 255, 255, 0.16) !important; }
+    html[data-theme="dark"] .border-violet-200\/40 { border-color: rgba(167, 139, 250, 0.28) !important; }
+    html[data-theme="dark"] .border-violet-200\/60 { border-color: rgba(167, 139, 250, 0.38) !important; }
+    html[data-theme="dark"] .border-violet-300 { border-color: rgba(167, 139, 250, 0.45) !important; }
+    html[data-theme="dark"] .border-amber-200\/40 { border-color: rgba(251, 191, 36, 0.28) !important; }
+    html[data-theme="dark"] .border-emerald-400\/60 { border-color: rgba(52, 211, 153, 0.4) !important; }
+    html[data-theme="dark"] .border-rose-200\/50 { border-color: rgba(251, 113, 133, 0.32) !important; }
 
-      .hover\:text-slate-700:hover { color: #e4e4e7 !important; }
-      .hover\:text-violet-700:hover { color: #ddd6fe !important; }
-      .hover\:text-violet-500:hover { color: #c4b5fd !important; }
-      .hover\:text-violet-600:hover { color: #c4b5fd !important; }
-      .hover\:text-amber-600:hover { color: #fcd34d !important; }
-      .hover\:text-amber-700:hover { color: #fde68a !important; }
-      .hover\:text-red-500:hover { color: #fb7185 !important; }
-      .hover\:bg-white\/60:hover { background-color: var(--lg-tw-surface-60) !important; }
-    }
+    html[data-theme="dark"] .hover\:text-slate-700:hover { color: #e4e4e7 !important; }
+    html[data-theme="dark"] .hover\:text-violet-700:hover { color: #ddd6fe !important; }
+    html[data-theme="dark"] .hover\:text-violet-500:hover { color: #c4b5fd !important; }
+    html[data-theme="dark"] .hover\:text-violet-600:hover { color: #c4b5fd !important; }
+    html[data-theme="dark"] .hover\:text-amber-600:hover { color: #fcd34d !important; }
+    html[data-theme="dark"] .hover\:text-amber-700:hover { color: #fde68a !important; }
+    html[data-theme="dark"] .hover\:text-red-500:hover { color: #fb7185 !important; }
+    html[data-theme="dark"] .hover\:bg-white\/60:hover { background-color: var(--lg-tw-surface-60) !important; }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -1128,6 +1140,13 @@
         </div>
         
         <div class="flex items-center gap-x-1.5 sm:gap-x-2 text-sm">
+          <!-- 外觀：跟隨系統 → 淺色 → 深色 -->
+          <button id="theme-btn" type="button" onclick="cycleThemePreference()"
+                  class="w-9 h-9 sm:w-auto sm:px-3 flex items-center justify-center gap-x-1.5 glass-pill text-slate-600 font-medium pressable"
+                  title="外觀：跟隨系統（點擊切換）" aria-label="切換外觀，目前跟隨系統">
+            <i id="theme-icon" class="fa-solid fa-circle-half-stroke text-xs" aria-hidden="true"></i>
+            <span id="theme-label" class="hidden sm:inline text-xs font-medium">跟隨系統</span>
+          </button>
           <!-- 文字大小：標準 → 大 → 特大（手機只 icon；label 桌面先顯示） -->
           <button id="text-size-btn" type="button" onclick="cycleTextSize()"
                   class="w-9 h-9 sm:w-auto sm:px-3 flex items-center justify-center gap-x-1.5 glass-pill text-slate-600 font-medium pressable"
@@ -2077,6 +2096,7 @@
     const STORAGE_KEY = 'sansuanzi_activities';
     const LOCAL_NOTICE_KEY = 'sansuanzi_local_notice_dismissed';
     const TEXT_SIZE_KEY = 'sansuanzi_text_size';
+    const THEME_KEY = 'sansuanzi_theme';
     const APP_VERSION = '1.6.0';
     const APP_COPYRIGHT = '© 2026 nik-neural';
     const ACTIVITY_EXPORT_FORMAT = 'sansuanzi-activity';
@@ -2092,6 +2112,12 @@
       { id: 'md', label: '標準' },
       { id: 'lg', label: '大' },
       { id: 'xl', label: '特大' },
+    ];
+
+    const THEME_LEVELS = [
+      { id: 'system', label: '跟隨系統', icon: 'fa-circle-half-stroke' },
+      { id: 'light', label: '淺色', icon: 'fa-sun' },
+      { id: 'dark', label: '深色', icon: 'fa-moon' },
     ];
 
     // ==================== Storage ====================
@@ -5772,6 +5798,65 @@ ${SHARE_DATA_END}`;
       showToast('範例數據已載入');
     }
 
+    // ==================== Theme (外觀) ====================
+    function getThemePreference() {
+      try {
+        const s = localStorage.getItem(THEME_KEY);
+        if (s === 'light' || s === 'dark') return s;
+      } catch (e) { /* ignore */ }
+      return 'system';
+    }
+
+    function resolveEffectiveTheme(pref) {
+      if (pref === 'dark') return 'dark';
+      if (pref === 'light') return 'light';
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    function updateThemeColorMeta(effective) {
+      const meta = document.getElementById('meta-theme-color');
+      if (meta) meta.setAttribute('content', effective === 'dark' ? '#14121c' : '#e8e4f5');
+    }
+
+    function applyThemePreference(pref, { silent } = {}) {
+      const level = THEME_LEVELS.find(l => l.id === pref) || THEME_LEVELS[0];
+      const effective = resolveEffectiveTheme(level.id);
+      document.documentElement.setAttribute('data-theme-pref', level.id);
+      document.documentElement.setAttribute('data-theme', effective);
+      try {
+        if (level.id === 'system') localStorage.removeItem(THEME_KEY);
+        else localStorage.setItem(THEME_KEY, level.id);
+      } catch (e) { /* ignore */ }
+      const label = document.getElementById('theme-label');
+      if (label) label.textContent = level.label;
+      const icon = document.getElementById('theme-icon');
+      if (icon) icon.className = `fa-solid ${level.icon} text-xs`;
+      const btn = document.getElementById('theme-btn');
+      if (btn) {
+        btn.title = `外觀：${level.label}（點擊切換）`;
+        btn.setAttribute('aria-label', `切換外觀，目前${level.label}`);
+      }
+      updateThemeColorMeta(effective);
+      if (!silent && typeof showToast === 'function') showToast(`外觀：${level.label}`);
+    }
+
+    function cycleThemePreference() {
+      const cur = getThemePreference();
+      const idx = THEME_LEVELS.findIndex(l => l.id === cur);
+      const next = THEME_LEVELS[(idx + 1) % THEME_LEVELS.length];
+      applyThemePreference(next.id);
+    }
+
+    function initThemePreference() {
+      applyThemePreference(getThemePreference(), { silent: true });
+      const mq = window.matchMedia('(prefers-color-scheme: dark)');
+      const onSystemThemeChange = () => {
+        if (getThemePreference() === 'system') applyThemePreference('system', { silent: true });
+      };
+      if (mq.addEventListener) mq.addEventListener('change', onSystemThemeChange);
+      else if (mq.addListener) mq.addListener(onSystemThemeChange);
+    }
+
     // ==================== Text size ====================
     function getTextSize() {
       try {
@@ -5808,6 +5893,7 @@ ${SHARE_DATA_END}`;
 
     function init() {
       initTailwind();
+      initThemePreference();
       applyTextSize(getTextSize(), { silent: true });
       loadFromStorage();
       draftCurrency = loadDraftCurrency();
